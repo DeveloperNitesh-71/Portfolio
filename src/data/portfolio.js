@@ -45,6 +45,42 @@ export const ABOUT = {
   headingBefore: 'Building the ',
   headingAccent: 'web',
   headingAfter: ' with precision & purpose',
+  lead: {
+    before: "Hi, I'm ",
+    name: 'Nitesh Pal',
+    middle: ' — a self-taught ',
+    role: 'Full Stack Developer',
+    after: ' turning ideas into fast, interactive, production-ready web products that solve real problems.',
+  },
+  highlights: [
+    {
+      num: '01',
+      icon: 'rocket',
+      accent: '#00e5ff',
+      title: 'Real-World Builds',
+      text: 'Employee Management System, E-Commerce Website, Movie Explorer, Image Search App, Productivity Dashboard & business sites.',
+    },
+    {
+      num: '02',
+      icon: 'zap',
+      accent: '#a8ff3e',
+      title: 'Product Craft',
+      text: 'Clean responsive UIs combined with API integration, state management, task workflows, and reliable data persistence.',
+    },
+    {
+      num: '03',
+      icon: 'target',
+      accent: '#ff6b35',
+      title: 'Current Focus',
+      text: 'Mastering React architecture and shipping scalable full-stack apps with Node.js, Express, and MongoDB.',
+    },
+  ],
+  journey: [
+    { phase: 'Start', label: 'HTML, CSS & JS', note: 'Interactive foundations' },
+    { phase: 'Build', label: 'React & Dashboards', note: 'State, APIs & workflows' },
+    { phase: 'Now', label: 'Full Stack & 3D', note: 'Node.js, MongoDB & WebGL' },
+  ],
+  // Full original story kept intact behind the optional "Read full bio" toggle
   paragraphs: [
     "Hi, I'm Nitesh Pal — a self-taught frontend developer passionate about building interactive, responsive, and user-focused web applications.",
     'My journey started with HTML, CSS, and JavaScript, and has evolved into creating real-world projects ranging from e-commerce platforms and productivity tools to role-based dashboard applications using React.',
