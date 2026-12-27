@@ -206,6 +206,7 @@ export const SKILLS = [
       'Swagger',
       'Netlify',
       'Vercel',
+      'Vibe Coding',
     ],
   },
 ];
@@ -234,6 +235,7 @@ export const ORBIT_CORE_SKILLS = [
   'Git',
   'GitHub',
   'Vercel',
+  'Vibe Coding',
 ];
 
 export const FEATURED_PROJECTS = [

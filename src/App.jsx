@@ -10,6 +10,7 @@ import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import Marquee from './components/Marquee.jsx';
 import About from './components/About.jsx';
+import Skills from './components/Skills.jsx';
 import Projects from './components/Projects.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
@@ -165,7 +166,7 @@ export default function App() {
       }
 
       // Active navigation section spy
-      ['hero', 'about', 'projects', 'contact'].forEach((id) => {
+      ['hero', 'about', 'skills', 'projects', 'contact'].forEach((id) => {
         const sec = document.getElementById(id);
         if (!sec) return;
         ScrollTrigger.create({
@@ -198,6 +199,7 @@ export default function App() {
         <Hero onNavigate={handleNavigate} />
         <Marquee />
         <About />
+        <Skills />
         <Projects />
         <Contact onToast={pushToast} />
       </main>

@@ -377,172 +377,188 @@ body:not(.is-touch) .orbit-panel.is-dragging {
 }
 
 /* =========================================================
-   NAVIGATION
+   NAVIGATION — MACOS-STYLE FLOATING GLASS DOCK
    ========================================================= */
-.site-nav {
+.dock-shell {
   position: fixed;
   top: 1.15rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1160px, calc(100% - 2rem));
-  z-index: 200;
+  left: 0;
+  right: 0;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.78rem 1.25rem 0.78rem 1.5rem;
-  border-radius: 999px;
-  background: rgba(7, 11, 18, 0.62);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid var(--border);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
-  transition: background 0.3s, border-color 0.3s, padding 0.3s;
+  justify-content: center;
+  padding: 0 0.75rem;
+  z-index: 220;
+  pointer-events: none;
 }
 
-.site-nav.is-scrolled {
-  background: rgba(6, 10, 16, 0.86);
-  border-color: rgba(0, 229, 255, 0.22);
-}
-
-.nav-logo {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.2rem;
-  color: var(--accent);
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.15rem;
-}
-
-.nav-logo span {
-  color: var(--text);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  list-style: none;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--text-soft);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  transition: color 0.25s, background 0.25s;
-}
-
-.nav-links a:hover,
-.nav-links a.is-active {
-  color: var(--accent);
-  background: rgba(0, 229, 255, 0.08);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.nav-cta {
+.dock-nav {
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.55rem 1.25rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(7, 12, 20, 0.62);
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  border: 1px solid rgba(148, 205, 225, 0.16);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.dock-nav.is-scrolled {
+  background: rgba(6, 10, 17, 0.84);
+  border-color: rgba(0, 229, 255, 0.25);
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.58),
+    0 0 28px rgba(0, 229, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dock-brand {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: 0.96rem;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0.3rem 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.dock-brand span {
+  color: var(--text);
+}
+
+.dock-brand:hover {
+  transform: scale(1.06);
+}
+
+.dock-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(148, 205, 225, 0.18);
+  margin: 0 0.15rem;
+  flex-shrink: 0;
+}
+
+.dock-list {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  list-style: none;
+}
+
+.dock-item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.dock-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--text-soft);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  transform-origin: center top;
+  transition:
+    transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.2s,
+    background 0.22s,
+    border-color 0.22s,
+    box-shadow 0.22s;
+  will-change: transform;
+}
+
+.dock-btn:hover {
+  color: var(--text);
+  background: rgba(0, 229, 255, 0.14);
+  border-color: rgba(0, 229, 255, 0.38);
+  box-shadow: 0 8px 22px rgba(0, 229, 255, 0.24);
+}
+
+.dock-btn.is-active {
+  color: var(--accent);
+  background: rgba(0, 229, 255, 0.12);
+  border-color: rgba(0, 229, 255, 0.3);
+}
+
+.dock-dot {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.dock-btn.is-active .dock-dot {
+  transform: translateX(-50%) scale(1);
+}
+
+.dock-tooltip {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px) scale(0.92);
+  padding: 0.32rem 0.68rem;
+  border-radius: 8px;
+  background: rgba(6, 11, 19, 0.94);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+  transition: opacity 0.2s ease, transform 0.24s var(--ease-out-expo);
+}
+
+.dock-item:hover .dock-tooltip,
+.dock-item:focus-within .dock-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.dock-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 38px;
+  padding: 0 1.05rem;
   border-radius: 999px;
   background: var(--accent);
   color: #04070c;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
   transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s;
 }
 
-.nav-cta:hover {
-  box-shadow: 0 0 24px rgba(0, 229, 255, 0.45);
-}
-
-.nav-menu-btn {
-  display: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
-  color: var(--text);
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.mobile-drawer {
-  position: fixed;
-  inset: 0;
-  z-index: 250;
-  background: rgba(4, 7, 12, 0.94);
-  backdrop-filter: blur(26px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 2rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s var(--ease-out-expo);
-}
-
-.mobile-drawer.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.mobile-drawer a:not(.btn-primary) {
-  font-family: var(--font-display);
-  font-size: clamp(1.45rem, 6vw, 1.9rem);
-  font-weight: 800;
-  color: var(--text);
-  text-decoration: none;
-  letter-spacing: -0.02em;
-  transition: color 0.2s, transform 0.2s;
-}
-
-.mobile-drawer a:not(.btn-primary):hover {
-  color: var(--accent);
-  transform: translateX(6px);
-}
-
-.mobile-drawer .btn-primary {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 0.8rem 1.85rem;
-  margin-top: 0.5rem;
-  white-space: nowrap;
-}
-
-.mobile-drawer-close {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
+.dock-cta:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.48);
 }
 
 /* =========================================================
@@ -971,18 +987,90 @@ svg.lucide {
 }
 
 /* =========================================================
-   ABOUT + 3D SKILL ORBIT
+   ABOUT
    ========================================================= */
 #about {
-  padding: 8.5rem 0;
+  padding: 7.5rem 0 4.5rem;
 }
 
 .about-top {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: 4.5rem;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 4rem;
   align-items: center;
-  margin-bottom: 4.5rem;
+}
+
+/* =========================================================
+   SKILLS + 3D SKILL ORBIT
+   ========================================================= */
+#skills {
+  padding: 6.5rem 0 7.5rem;
+  position: relative;
+}
+
+.skills-top {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 4rem;
+  align-items: center;
+  margin-bottom: 3.5rem;
+}
+
+.skills-copy h2 {
+  margin-bottom: 1.15rem;
+}
+
+.skills-lead {
+  color: var(--text-soft);
+  font-size: clamp(0.92rem, 1.3vw, 1.04rem);
+  line-height: 1.75;
+  margin-bottom: 1.65rem;
+  max-width: 480px;
+}
+
+.skills-lead strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.skills-lead .lead-accent {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.skills-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  background: rgba(11, 18, 28, 0.74);
+  border: 1px solid color-mix(in srgb, var(--legend-accent) 34%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--legend-accent);
+  box-shadow: 0 0 10px var(--legend-accent);
+}
+
+.legend-count {
+  font-size: 0.62rem;
+  color: var(--muted);
+  padding-left: 0.25rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .about-copy h2 {
@@ -2282,9 +2370,10 @@ svg.lucide {
 }
 
 @media (max-width: 960px) {
-  .about-top {
+  .about-top,
+  .skills-top {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.75rem;
   }
 
   .skills-grid {
@@ -2305,13 +2394,55 @@ svg.lucide {
     width: calc(100% - 2rem);
   }
 
-  .nav-links,
-  .nav-cta {
+  .dock-shell {
+    top: 0.85rem;
+    padding: 0 0.5rem;
+  }
+
+  .dock-nav {
+    gap: 0.28rem;
+    padding: 0.36rem 0.42rem 0.36rem 0.65rem;
+    max-width: 100%;
+  }
+
+  .dock-brand {
+    font-size: 0.84rem;
+    padding: 0.2rem;
+  }
+
+  .dock-divider {
+    height: 18px;
+    margin: 0 0.08rem;
+  }
+
+  .dock-list {
+    gap: 0.16rem;
+  }
+
+  .dock-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .dock-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .dock-cta {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .dock-cta-text {
     display: none;
   }
 
-  .nav-menu-btn {
-    display: inline-flex;
+  .dock-tooltip {
+    display: none;
   }
 
   #hero {

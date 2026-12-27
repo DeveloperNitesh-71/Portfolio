@@ -1,17 +1,25 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import MagneticButton from './MagneticButton.jsx';
+import {
+  ArrowUpRight,
+  Cpu,
+  FolderGit2,
+  Home,
+  Mail,
+  User,
+} from 'lucide-react';
 import { PROFILE } from '../data/portfolio.js';
 
-const NAV_ITEMS = [
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
+const DOCK_ITEMS = [
+  { id: 'hero', label: 'Home', icon: Home },
+  { id: 'about', label: 'About', icon: User },
+  { id: 'skills', label: 'My Skills', icon: Cpu },
+  { id: 'projects', label: 'Projects', icon: FolderGit2 },
+  { id: 'contact', label: 'Contact', icon: Mail },
 ];
 
 export default function Navbar({ onNavigate, activeSection }) {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [hoveredIdx, setHoveredIdx] = useState(null);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -26,17 +34,18 @@ export default function Navbar({ onNavigate, activeSection }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [menuOpen]);
-
   const handleLinkClick = (e, id) => {
     e.preventDefault();
-    setMenuOpen(false);
     onNavigate(id);
+  };
+
+  // macOS dock magnification curve based on distance from hovered icon
+  const getMagnifyStyle = (idx) => {
+    if (hoveredIdx === null) return undefined;
+    const dist = Math.abs(hoveredIdx - idx);
+    if (dist === 0) return { transform: 'translateY(4px) scale(1.24)' };
+    if (dist === 1) return { transform: 'translateY(2px) scale(1.1)' };
+    return undefined;
   };
 
   return (
@@ -47,89 +56,67 @@ export default function Navbar({ onNavigate, activeSection }) {
         aria-hidden="true"
       />
 
-      <nav
-        className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}
-        aria-label="Primary Navigation"
-      >
-        <MagneticButton
-          href="#hero"
-          className="nav-logo"
-          strength={0.18}
-          onClick={(e) => handleLinkClick(e, 'hero')}
+      <header className="dock-shell">
+        <nav
+          className={`dock-nav ${scrolled ? 'is-scrolled' : ''}`}
+          aria-label="Primary Navigation"
+          onPointerLeave={() => setHoveredIdx(null)}
         >
-          {PROFILE.brand}
-          <span>.</span>
-        </MagneticButton>
+          <a
+            href="#hero"
+            className="dock-brand"
+            aria-label={PROFILE.fullName}
+            data-cursor="Top"
+            onClick={(e) => handleLinkClick(e, 'hero')}
+          >
+            {PROFILE.brand}
+            <span>.</span>
+          </a>
 
-        <ul className="nav-links">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={activeSection === item.id ? 'is-active' : ''}
-                onClick={(e) => handleLinkClick(e, item.id)}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+          <span className="dock-divider" aria-hidden="true" />
 
-        <div className="nav-actions">
-          <MagneticButton
+          <ul className="dock-list">
+            {DOCK_ITEMS.map((item, idx) => {
+              const Icon = item.icon;
+              const isActive = activeSection === item.id;
+              return (
+                <li
+                  key={item.id}
+                  className="dock-item"
+                  onPointerEnter={() => setHoveredIdx(idx)}
+                >
+                  <a
+                    href={`#${item.id}`}
+                    className={`dock-btn ${isActive ? 'is-active' : ''}`}
+                    style={getMagnifyStyle(idx)}
+                    aria-label={item.label}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={(e) => handleLinkClick(e, item.id)}
+                  >
+                    <Icon size={17} />
+                    <span className="dock-dot" aria-hidden="true" />
+                  </a>
+                  <span className="dock-tooltip" role="tooltip">
+                    {item.label}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+
+          <span className="dock-divider" aria-hidden="true" />
+
+          <a
             href="#contact"
-            className="nav-cta"
-            strength={0.22}
+            className="dock-cta"
             data-cursor="Hire"
             onClick={(e) => handleLinkClick(e, 'contact')}
           >
-            <span>Hire Me</span>
+            <span className="dock-cta-text">Hire Me</span>
             <ArrowUpRight size={14} />
-          </MagneticButton>
-
-          <button
-            type="button"
-            className="nav-menu-btn"
-            aria-label="Open menu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(true)}
-          >
-            <Menu size={18} />
-          </button>
-        </div>
-      </nav>
-
-      <div
-        className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`}
-        aria-hidden={!menuOpen}
-      >
-        <button
-          type="button"
-          className="mobile-drawer-close"
-          aria-label="Close menu"
-          onClick={() => setMenuOpen(false)}
-        >
-          <X size={20} />
-        </button>
-
-        {NAV_ITEMS.map((item) => (
-          <a
-            key={item.id}
-            href={`#${item.id}`}
-            onClick={(e) => handleLinkClick(e, item.id)}
-          >
-            {item.label}
           </a>
-        ))}
-
-        <a
-          href="#contact"
-          className="btn-primary"
-          onClick={(e) => handleLinkClick(e, 'contact')}
-        >
-          Hire Me →
-        </a>
-      </div>
+        </nav>
+      </header>
     </>
   );
 }

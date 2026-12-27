@@ -1,28 +1,6 @@
 import { useState } from 'react';
-import {
-  ChevronDown,
-  Cloud,
-  Cpu,
-  Database,
-  Layers,
-  Rocket,
-  Server,
-  Target,
-  Terminal,
-  Zap,
-} from 'lucide-react';
-import SkillOrbit3D from './SkillOrbit3D.jsx';
-import TiltCard from './TiltCard.jsx';
-import { ABOUT, SKILLS } from '../data/portfolio.js';
-
-const SKILL_ICONS = {
-  layers: Layers,
-  cpu: Cpu,
-  server: Server,
-  database: Database,
-  cloud: Cloud,
-  terminal: Terminal,
-};
+import { ChevronDown, Rocket, Target, Zap } from 'lucide-react';
+import { ABOUT } from '../data/portfolio.js';
 
 const HIGHLIGHT_ICONS = {
   rocket: Rocket,
@@ -54,35 +32,14 @@ export default function About() {
               {ABOUT.lead.after}
             </p>
 
-            {/* 3 Scannable highlight cards */}
-            <div className="about-highlights">
-              {ABOUT.highlights.map((item) => {
-                const Icon = HIGHLIGHT_ICONS[item.icon] || Rocket;
-                return (
-                  <div
-                    key={item.num}
-                    className="highlight-card"
-                    style={{ '--hl-accent': item.accent }}
-                  >
-                    <div className="highlight-head">
-                      <span className="highlight-icon">
-                        <Icon size={15} />
-                      </span>
-                      <span className="highlight-title">{item.title}</span>
-                      <span className="highlight-num">{item.num}</span>
-                    </div>
-                    <p>{item.text}</p>
-                  </div>
-                );
-              })}
-            </div>
-
             {/* Compact visual growth timeline */}
             <div className="about-journey">
               {ABOUT.journey.map((step, idx) => (
                 <div key={step.phase} className="journey-step">
                   <div className="journey-phase">
-                    <span className={`journey-dot ${idx === ABOUT.journey.length - 1 ? 'is-live' : ''}`} />
+                    <span
+                      className={`journey-dot ${idx === ABOUT.journey.length - 1 ? 'is-live' : ''}`}
+                    />
                     <span>{step.phase}</span>
                   </div>
                   <div className="journey-label">{step.label}</div>
@@ -126,35 +83,28 @@ export default function About() {
             </div>
           </div>
 
-          <SkillOrbit3D skills={SKILLS} />
-        </div>
-
-        <div className="skills-grid">
-          {SKILLS.map((cat) => {
-            const Icon = SKILL_ICONS[cat.icon] || Layers;
-            return (
-              <TiltCard
-                key={cat.id}
-                className="skill-card gs-reveal"
-                maxTilt={6}
-                style={{ '--skill-accent': cat.accent }}
-              >
-                <div className="skill-card-head">
-                  <div className="skill-cat-title">{cat.title}</div>
-                  <div className="skill-icon-wrap">
-                    <Icon size={16} />
-                  </div>
-                </div>
-                <div className="skill-tags">
-                  {cat.tags.map((tag) => (
-                    <span key={tag} className="skill-tag">
-                      {tag}
+          {/* Right side: 3 Scannable highlight cards */}
+          <div className="about-highlights gs-reveal">
+            {ABOUT.highlights.map((item) => {
+              const Icon = HIGHLIGHT_ICONS[item.icon] || Rocket;
+              return (
+                <div
+                  key={item.num}
+                  className="highlight-card"
+                  style={{ '--hl-accent': item.accent }}
+                >
+                  <div className="highlight-head">
+                    <span className="highlight-icon">
+                      <Icon size={16} />
                     </span>
-                  ))}
+                    <span className="highlight-title">{item.title}</span>
+                    <span className="highlight-num">{item.num}</span>
+                  </div>
+                  <p>{item.text}</p>
                 </div>
-              </TiltCard>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
