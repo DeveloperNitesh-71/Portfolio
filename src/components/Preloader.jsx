@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
 import gsap from 'gsap';
 
+const STATUS_STAGES = [
+  { max: 30, text: 'Booting WebGL engine' },
+  { max: 65, text: 'Syncing 3D shaders' },
+  { max: 96, text: 'Mounting full-stack core' },
+  { max: 101, text: 'Ready.' },
+];
+
 export default function Preloader({ onComplete }) {
   const [progress, setProgress] = useState(0);
   const [done, setDone] = useState(false);
@@ -12,14 +19,14 @@ export default function Preloader({ onComplete }) {
 
     const tween = gsap.to(state, {
       val: 100,
-      duration: 0.7,
+      duration: 1.15,
       ease: 'power2.inOut',
       onUpdate: () => setProgress(Math.round(state.val)),
       onComplete: () => {
         setDone(true);
         document.body.classList.remove('is-loading');
         onComplete?.();
-        window.setTimeout(() => setUnmounted(true), 680);
+        window.setTimeout(() => setUnmounted(true), 820);
       },
     });
 
@@ -31,18 +38,42 @@ export default function Preloader({ onComplete }) {
 
   if (unmounted) return null;
 
+  const statusText =
+    STATUS_STAGES.find((s) => progress < s.max)?.text || 'Ready.';
+  const padded = String(progress).padStart(3, '0');
+
   return (
     <div className={`preloader ${done ? 'is-done' : ''}`} aria-hidden="true">
+      <div className="preloader-curtain top" />
+      <div className="preloader-curtain bottom" />
+
+      <div className="preloader-glow glow-a" />
+      <div className="preloader-glow glow-b" />
+
       <div className="preloader-inner">
-        <div className="preloader-brand">
-          NP<span>.</span>
+        <div className="preloader-emblem">
+          <div className="preloader-ring outer" />
+          <div className="preloader-ring inner" />
+          <div className="preloader-brand">
+            NP<span>.</span>
+          </div>
         </div>
-        <div className="preloader-meta">
-          <span>Initializing 3D Experience</span>
-          <span>{progress}%</span>
+
+        <div className="preloader-counter">
+          <span>{padded}</span>
+          <small>%</small>
         </div>
+
         <div className="preloader-track">
           <div className="preloader-bar" style={{ width: `${progress}%` }} />
+        </div>
+
+        <div className="preloader-meta">
+          <span className="preloader-status">
+            <i />
+            {statusText}
+          </span>
+          <span className="preloader-role">Full Stack • 3D</span>
         </div>
       </div>
     </div>

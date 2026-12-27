@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import MagneticButton from './MagneticButton.jsx';
 import SocialIcon from './SocialIcon.jsx';
+import HeroName from './HeroName.jsx';
 import { PROFILE } from '../data/portfolio.js';
 
 export default function Hero({ onNavigate }) {
@@ -12,10 +13,7 @@ export default function Hero({ onNavigate }) {
           <span>{PROFILE.status}</span>
         </div>
 
-        <h1 className="hero-title hero-stagger">
-          <span className="name-main">{PROFILE.firstName}</span>
-          <span className="name-accent">{PROFILE.lastName}</span>
-        </h1>
+        <HeroName firstName={PROFILE.firstName} lastName={PROFILE.lastName} />
 
         <p className="hero-desc hero-stagger">{PROFILE.heroDescription}</p>
 
