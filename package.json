@@ -1,0 +1,34 @@
+{
+  "name": "portfolio-v3",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Nitesh Pal — Interactive 3D Frontend Developer Portfolio",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeveloperNitesh-71/Portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DeveloperNitesh-71/Portfolio/issues"
+  },
+  "homepage": "https://github.com/DeveloperNitesh-71/Portfolio#readme",
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.6"
+  }
+}
