@@ -264,7 +264,7 @@ export const FEATURED_PROJECTS = [
     description:
       'A comprehensive productivity tool built with JS, featuring tasks, notes, and automatic data handling.',
     tech: ['HTML', 'CSS', 'JS'],
-    live: 'https://developernitesh-71.github.io/productivity-dashboard-app/',
+    live: 'https://productivity-dashboard-app-psi.vercel.app/',
     liveLabel: 'Live',
     github: 'https://github.com/DeveloperNitesh-71/productivity-dashboard-app.git',
     githubLabel: 'GitHub',
